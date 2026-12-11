@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+
+# Scratch / duplicate model packaging files not needed at runtime
+assets/waterfall-leap.jpg
+assets/models/butterfly/animated-butterfly.zip
+assets/models/butterfly/usdz_test.zip
+assets/models/butterfly/source/
+assets/models/butterfly/textures/
+assets/models/butterfly/usdz_unpacked/

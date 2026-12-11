@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baahubali — Dheevara | Chase the Love</title>
+  <meta
+    name="description"
+    content="An interactive 3D cinematic tribute to Baahubali's Dheevara — waterfall mist, Avanthika's journey, and interactive 3D blue morpho butterflies."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="node_modules/lenis/dist/lenis.css" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Instant-render preloads for Hero plate, foreground parallax branch, 3D butterfly model & ES modules -->
+  <link rel="preload" as="image" href="assets/dheevara-hero-bg.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/foreground-branch.png" fetchpriority="high" />
+  <link rel="preload" as="fetch" href="assets/models/butterfly/Animated_Butterfly.usdz" crossorigin />
+  <link rel="modulepreload" href="js/app.js" />
+  <link rel="modulepreload" href="js/butterflies-3d.js" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- =========================================================
+       CINEMATIC SPLASH SCREEN
+  ========================================================== -->
+  <div id="brandSplash" class="brand-splash" aria-label="Baahubali Dheevara">
+    <div class="splash-aura" aria-hidden="true"></div>
+    <div class="splash-inner">
+      <span class="splash-kicker">BAAHUBALI</span>
+      <h1 class="splash-title">DHEEVARA</h1>
+      <p class="splash-sub">Chase the Love</p>
+      <div class="splash-line" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP CINEMATIC NAVIGATION BAR
+  ========================================================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="nav-shell">
+      <a href="#hero" class="brand-lockup" aria-label="Baahubali Dheevara Home">
+        <span class="brand-top">BAAHUBALI</span>
+        <span class="brand-main">DHEEVARA</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary navigation">
+        <a href="#journey" class="nav-link">Chapter I</a>
+        <span class="nav-diamond" aria-hidden="true">✦</span>
+        <a href="#making" class="nav-link">Chapter II</a>
+        <span class="nav-diamond" aria-hidden="true">✦</span>
+        <a href="#gallery" class="nav-link">Chapter III</a>
+        <span class="nav-diamond" aria-hidden="true">✦</span>
+        <a href="#duo" class="nav-link">4K Still</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="audioToggleBtn" type="button" class="audio-icon-btn" aria-label="Toggle ambient waterfall and flute audio" title="Toggle Sound">
+          <svg id="audioIconOn" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#journey" class="explore-pill">
+          EXPLORE MORE <span aria-hidden="true">→</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <a href="#hero">Hero Waterfall</a>
+      <a href="#journey">Chapter I • The Look</a>
+      <a href="#making">Chapter II • The Leap</a>
+      <a href="#gallery">Chapter III • Finale</a>
+      <a href="#duo">4K Union Still</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO: WATERFALL BACKDROP + INTERACTIVE 3D BUTTERFLIES
+    ========================================================== -->
+    <section id="hero" class="hero-stage">
+      <div id="heroStickyStage" class="hero-sticky-stage">
+        <!-- Parallax Backdrop Image -->
+        <div class="hero-backdrop-wrap" aria-hidden="true">
+          <img
+            id="heroBackdropImg"
+            src="assets/dheevara-hero-bg.jpg"
+            alt="Avanthika in antique gold choli before the roaring waterfall"
+            class="hero-backdrop-img"
+          />
+          <div class="hero-mist-sheen"></div>
+          <div class="hero-vignette"></div>
+        </div>
+
+        <!-- Real-Time Three.js 3D Interactive Blue Morpho Butterflies -->
+        <canvas id="butterflyCanvas" class="butterfly-canvas" aria-label="Interactive 3D Blue Morpho Butterflies"></canvas>
+
+        <!-- Separate Close 3D Parallax Foreground Branch & Green Leaves -->
+        <div id="heroForegroundBranchWrap" class="hero-foreground-branch-wrap" aria-hidden="true">
+          <img
+            id="heroForegroundBranchImg"
+            src="assets/foreground-branch.png"
+            alt=""
+            class="hero-foreground-branch-img"
+          />
+        </div>
+
+        <!-- Scroll Rack-Focus Veil -->
+        <div id="heroScrollVeil" class="hero-scroll-veil" aria-hidden="true"></div>
+
+        <!-- Left Ornamental Gold Vertical Line -->
+        <div class="left-ornament" aria-hidden="true">
+          <span class="orn-line"></span>
+          <span class="orn-diamond"></span>
+          <span class="orn-line orn-short"></span>
+          <span class="orn-diamond"></span>
+          <span class="orn-line"></span>
+        </div>
+
+        <!-- Right Side Title + Interactive "The Chase of Love" Button -->
+        <div class="hero-right-cta">
+          <h2 class="chase-title">DHEEVARA</h2>
+          <div class="ornamental-rule" aria-hidden="true">
+            <span></span><i>❖</i><span></span>
+          </div>
+          <button type="button" id="chaseLoveBtn" class="chase-love-btn">
+            <span class="chase-btn-wing" aria-hidden="true">✦</span>
+            <span>The Chase of Love</span>
+            <span class="chase-btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Bottom Center Scroll Cue -->
+        <a href="#journey" class="scroll-explore-cue">
+          <span class="mouse-pill" aria-hidden="true"><span></span></span>
+          <span class="scroll-text">SCROLL TO EXPLORE</span>
+          <span class="scroll-chevron" aria-hidden="true">⌄</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Fixed Overlay WebGL Layer: Single Hero Butterfly Zooming Up to Camera Lens on Scroll -->
+    <canvas id="guideButterflyCanvas" class="guide-butterfly-canvas" aria-hidden="true"></canvas>
+
+    <!-- =========================================================
+         SECTION 2 (FULLSCREEN): OTHER SIDE & HEROINE FIRST LOOK
+    ========================================================== -->
+    <section id="journey" class="story-stage journey-band" data-story-chapter="1">
+      <video
+        id="storyVideo1"
+        class="story-fullscreen-video"
+        src="assets/videos/chapter-1-look.mp4"
+        playsinline
+        loop
+        muted
+        preload="auto"
+      ></video>
+      <div class="story-scrim" aria-hidden="true"></div>
+      <div class="story-hud">
+        <div class="story-caption">
+          <span class="gold-eyebrow">CHAPTER I • DHEEVARA SOUNDTRACK</span>
+          <h2 class="section-title story-title">The Other Side — Her First Look</h2>
+          <p class="story-line">Across the roaring gorge, swirling white silk parts as Avanthika turns in sunlight amid rising blue Morphos.</p>
+        </div>
+        <div class="story-controls">
+          <button type="button" class="story-play-btn" data-target="storyVideo1">Pause</button>
+          <button type="button" class="story-mute-btn" data-target="storyVideo1">Enable Song Audio</button>
+        </div>
+      </div>
+      <div class="story-progress-track story-edge-track" data-target="storyVideo1"><div class="story-progress-fill"></div></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 (FULLSCREEN): HE JUMPS ACROSS THE FALLS
+    ========================================================== -->
+    <section id="making" class="story-stage" data-story-chapter="2">
+      <video
+        id="storyVideo2"
+        class="story-fullscreen-video"
+        src="assets/videos/chapter-2-jump.mp4"
+        playsinline
+        loop
+        muted
+        preload="auto"
+      ></video>
+      <div class="story-scrim" aria-hidden="true"></div>
+      <div class="story-hud">
+        <div class="story-caption">
+          <span class="gold-eyebrow">CHAPTER II • DHEEVARA SOUNDTRACK</span>
+          <h2 class="section-title story-title">The Leap Across the Falls</h2>
+          <p class="story-line">Charging to the cliff edge, Shiva defies gravity and vaults across the thunderous chasm toward the other side.</p>
+        </div>
+        <div class="story-controls">
+          <button type="button" class="story-play-btn" data-target="storyVideo2">Play</button>
+          <button type="button" class="story-mute-btn" data-target="storyVideo2">Enable Song Audio</button>
+        </div>
+      </div>
+      <div class="story-progress-track story-edge-track" data-target="storyVideo2"><div class="story-progress-fill"></div></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 (FULLSCREEN FINALE): CLOUD SUMMIT & MORPHO ENDING
+    ========================================================== -->
+    <section id="gallery" class="story-stage" data-story-chapter="3">
+      <video
+        id="storyVideo3"
+        class="story-fullscreen-video"
+        src="assets/videos/chapter-3-ending.mp4"
+        playsinline
+        muted
+        preload="auto"
+      ></video>
+      <div class="story-scrim" aria-hidden="true"></div>
+      <div class="story-hud">
+        <div class="story-caption">
+          <span class="gold-eyebrow">CHAPTER III • GRAND FINALE</span>
+          <h2 class="section-title story-title">Wings Over the Summit</h2>
+          <p class="story-line">Gliding above the clouds to meet Avanthika as she ascends into a swirl of iridescent blue wings on the final chord.</p>
+        </div>
+        <div class="story-controls">
+          <button type="button" class="story-play-btn" data-target="storyVideo3">Play</button>
+          <button type="button" class="story-mute-btn" data-target="storyVideo3">Enable Song Audio</button>
+          <button type="button" id="replayFinaleBtn" class="story-replay-btn" hidden>Replay Finale ↺</button>
+        </div>
+      </div>
+      <div class="story-progress-track story-edge-track" data-target="storyVideo3"><div class="story-progress-fill"></div></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 (FULLSCREEN 4K): SHIVA & AVANTHIKA
+    ========================================================== -->
+    <section id="duo" class="duo-stage" aria-label="Shiva and Avanthika atop the waterfall crest">
+      <img
+        src="assets/dheevara-duo-4k.jpg"
+        alt="Shiva and Avanthika united atop the waterfall crest surrounded by mist"
+        class="duo-fullscreen-img"
+      />
+      <div class="story-scrim" aria-hidden="true"></div>
+      <div class="story-hud">
+        <div class="story-caption">
+          <span class="gold-eyebrow">CHAPTER IV • 4K COLLECTOR STILL</span>
+          <h2 class="section-title story-title">The Chase Conquered</h2>
+          <p class="story-line">Where sky, mist, and destiny converge atop the falls—Shiva and Avanthika united above the clouds.</p>
+        </div>
+        <div class="story-controls">
+          <a href="#hero" class="story-play-btn" style="text-decoration:none;">Return to Waterfall Hero ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="band-container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-top">BAAHUBALI</span>
+        <span class="brand-main">DHEEVARA</span>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Hero</a>
+        <span>✦</span>
+        <a href="#journey">Chapter I</a>
+        <span>✦</span>
+        <a href="#making">Chapter II</a>
+        <span>✦</span>
+        <a href="#gallery">Chapter III</a>
+        <span>✦</span>
+        <a href="#duo">4K Still</a>
+      </div>
+      <p class="footer-copy">Interactive 3D Tribute • Chase the Love</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL (SKETCHFAB 3D BUTTERFLY / GALLERY ZOOM)
+  ========================================================== -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalCloseBtn" type="button" class="modal-close" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <audio id="heroThemeAudio" src="assets/audio/dheevara-hero-theme.m4a" preload="auto" loop></audio>
+
+  <script src="node_modules/lenis/dist/lenis.min.js"></script>
+  <script src="node_modules/motion/dist/motion.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
